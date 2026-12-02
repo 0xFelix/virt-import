@@ -240,7 +240,8 @@ deploy: manifests ## Deploy controller to the K8s cluster.
 # Deletes the imports first, while the controller still runs to remove their finalizers.
 .PHONY: undeploy
 undeploy: ## Undeploy controller from the K8s cluster. Call with ignore-not-found=true to ignore resource not found errors during deletion.
-	if $(KUBECTL) get crd virtualmachineimports.import.kubevirt.io >/dev/null 2>&1; then \
+	crd=$$($(KUBECTL) get crd virtualmachineimports.import.kubevirt.io --ignore-not-found -o name) && \
+	if [ -n "$$crd" ]; then \
 		$(KUBECTL) delete virtualmachineimports.import.kubevirt.io --all --all-namespaces --timeout=5m; \
 	fi
 	$(call go-tool,kustomize,build $(CURDIR)/config/default) | $(KUBECTL) delete --ignore-not-found=$(IGNORE_NOT_FOUND) -f -
