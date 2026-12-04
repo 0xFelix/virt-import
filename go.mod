@@ -22,7 +22,7 @@ require (
 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
 	kubevirt.io/api v1.9.0
 	kubevirt.io/client-go v1.9.0
-	kubevirt.io/containerized-data-importer-api v1.66.1
+	kubevirt.io/containerized-data-importer-api v1.67.0
 	kubevirt.io/qe-tools v0.1.8
 	kubevirt.io/virt-import-api v0.0.0-00010101000000-000000000000
 	kubevirt.io/virt-import-client-go v0.0.0-00010101000000-000000000000
@@ -158,7 +158,3 @@ replace (
 	google.golang.org/genproto => google.golang.org/genproto v0.0.0-20260819154853-08b0e4226688
 	k8s.io/kube-openapi => k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad
 )
-
-// Temporary: DataVolumeSourceRegistry.Layer from kubevirt/containerized-data-importer#4301, merged
-// but not released. Drop once a CDI release contains it.
-replace kubevirt.io/containerized-data-importer-api => github.com/kubevirt/containerized-data-importer/staging/src/kubevirt.io/containerized-data-importer-api v0.0.0-20261124191345-4e4a6e35db16

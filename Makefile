@@ -3,9 +3,9 @@ IMG_REGISTRY ?= quay.io/kubevirt
 IMG_PLATFORMS ?= linux/amd64,linux/arm64,linux/s390x,linux/ppc64le
 IMG_CONTROLLER ?= ${IMG_REGISTRY}/virt-import-controller:${VERSION}
 IMG_FETCHER ?= ${IMG_REGISTRY}/virt-import-fetcher:${VERSION}
-# Temporary: the CDI nightly built from the commit go.mod replaces the CDI API with, for DataVolume
-# layer selection (kubevirt/containerized-data-importer#4301). Drop together with that replace.
-export CDI_VERSION ?= 20261125
+# The first CDI release with DataVolume layer selection (kubevirt/containerized-data-importer#4301).
+# Drop once the CDI bundled with kubevirtci is v1.67.0 or later.
+export CDI_VERSION ?= v1.67.0
 
 # Get the currently used golang install path (in GOPATH/bin, unless GOBIN is set)
 ifeq (,$(shell go env GOBIN))
