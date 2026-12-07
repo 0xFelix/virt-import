@@ -2,7 +2,7 @@
 
 This walkthrough exports a Fedora VM with two disks to an OCI artifact, pushes it to a registry and
 imports it as a new VM with virt-import. It runs on a local kubevirtci cluster with KubeVirt built
-from `main` and CDI built from the commit virt-import needs, so no existing cluster is required.
+from `main` and CDI v1.67.0, so no existing cluster is required.
 
 The VM gets a Fedora root disk and a blank data disk. A file written to each disk before the export
 must show up in the imported VM.
@@ -16,7 +16,7 @@ must show up in the imported VM.
 ## 1. Start the cluster
 
 ```shell
-make kubevirt-up    # kubevirtci, KubeVirt built from source, a CDI nightly, cert-manager
+make kubevirt-up    # kubevirtci, KubeVirt built from source, CDI v1.67.0, cert-manager
 make kubevirt-sync  # build and deploy virt-import
 make build          # bin/virtimportctl
 ```

@@ -9,8 +9,7 @@ round trip started by [VEP #256](https://github.com/kubevirt/enhancements/pull/2
 export a VM on one cluster, push it to a registry, import it on another.
 
 > **Status: alpha.** The import pipeline, the functional tests and the `virtimportctl` CLI are
-> implemented. virt-import depends on a CDI change that is not released yet, see
-> [Requirements](#requirements). Targeting KubeVirt v1.10.
+> implemented. Targeting KubeVirt v1.10.
 
 To try it out on a local cluster, follow the [demo](docs/demo.md): it exports a VM with two disks,
 pushes it to a registry and imports it again.
@@ -50,10 +49,10 @@ all-or-nothing; if any step fails, no target is created.
 - KubeVirt v1.10 or later. Artifacts must name each disk layer after its VM volume
   (`io.kubevirt.disk.name`), which KubeVirt's OCI export does since v1.10. Exports from earlier
   KubeVirt versions cannot be imported.
-- CDI with layer selection for registry DataVolumes
-  ([kubevirt/containerized-data-importer#4301](https://github.com/kubevirt/containerized-data-importer/pull/4301),
-  in nightlies since 20261125, not released yet). With an older CDI, imports fail with "the
-  installed CDI does not support layer selection for DataVolume registry sources".
+- CDI v1.67.0 or later, for layer selection in registry DataVolumes
+  ([kubevirt/containerized-data-importer#4301](https://github.com/kubevirt/containerized-data-importer/pull/4301)).
+  With an older CDI, imports fail with "the installed CDI does not support layer selection for
+  DataVolume registry sources".
 - [kubevirt/virt-template](https://github.com/kubevirt/virt-template), only if you import
   `VirtualMachineTemplate` artifacts
 - cert-manager, for the standalone install
@@ -264,8 +263,7 @@ and import them again.
 $ CDI_VERSION=nightly make cluster-up
 ```
 
-Until the CDI change listed under [Requirements](#requirements) is released, the Makefile defaults
-to building CDI from source at the commit virt-import is built against.
+The Makefile defaults to `v1.67.0`, the minimum listed under [Requirements](#requirements).
 
 ### Dependency updates
 
