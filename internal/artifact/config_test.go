@@ -98,6 +98,13 @@ var _ = Describe("ValidateConfig", func() {
 			"apiVersion": "kubevirt.io/v1", "kind": "VirtualMachine",
 			"spec": {"template": {"spec": {"volumes": [{"name": "rootdisk", "dataVolume": {"name": "dv"}}]}}}
 		}`, []string{rootDisk}, "PVC volumes only"),
+		Entry("a DataVolumeTemplate in a VM", artifact.ArtifactTypeVM, `{
+			"apiVersion": "kubevirt.io/v1", "kind": "VirtualMachine",
+			"spec": {
+				"dataVolumeTemplates": [{"metadata": {"name": "dv"}, "spec": {"source": {"registry": {"url": "docker://example.com/disk"}}}}],
+				"template": {"spec": {"volumes": [{"name": "rootdisk", "persistentVolumeClaim": {"claimName": "dv"}}]}}
+			}
+		}`, []string{rootDisk}, "no dataVolumeTemplates"),
 		Entry("an invalid persistentVolumeClaim", artifact.ArtifactTypeVM, `{
 			"apiVersion": "kubevirt.io/v1", "kind": "VirtualMachine",
 			"spec": {"template": {"spec": {"volumes": [{"name": "rootdisk", "persistentVolumeClaim": "pvc"}]}}}
